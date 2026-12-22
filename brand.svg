@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="AURA">
+<defs><linearGradient id="g" x1="8" y1="4" x2="57" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#3768E8"/><stop offset=".62" stop-color="#8763C9"/><stop offset="1" stop-color="#AB8FE2"/></linearGradient><linearGradient id="d" x1="21" y1="19" x2="44" y2="45" gradientUnits="userSpaceOnUse"><stop stop-color="#A694F4"/><stop offset=".7" stop-color="#6D57CE"/><stop offset="1" stop-color="#3768E8"/></linearGradient></defs>
+<path d="M48 13A24 24 0 1 0 55.7 27" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round"/>
+<path d="M32 17.7Q35 29 46.3 32 35 35 32 46.3 29 35 17.7 32 29 29 32 17.7Z" fill="url(#d)"/>
+<circle cx="54" cy="17" r="5.2" fill="#20B9A5"/>
+</svg>

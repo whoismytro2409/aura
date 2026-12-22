@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F5F7FB">
+<meta name="description" content="AURA Intelligence — інтерактивна демонстрація українського ШІ-сервісу від ORVIA.">
+<title>AURA Intelligence · ORVIA</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./brand.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css?v=1.0">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-defs" aria-hidden="true">
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h12M4 18h16"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-9 9H9l-6 2v-7a9 9 0 1 1 18-4z"/><path d="M8 11h8m-8 4h5"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18m0-18a14 14 0 0 0 0 18M5 7h14M5 17h14"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h14a2 2 0 0 1 2 2v15H6a2 2 0 0 1-2-2V4zm0 13h16M8 4v13m3-8h6"/></symbol>
+<symbol id="i-agents" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="3"/><circle cx="3" cy="12" r="1.5"/><circle cx="21" cy="12" r="1.5"/><circle cx="12" cy="3" r="1.5"/><circle cx="12" cy="21" r="1.5"/><path d="M5 12h2m10 0h2m-7-7v2m0 10v2"/></symbol>
+<symbol id="i-studio" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5zM3 7l9 5 9-5m-9 5v10m-5-6 3 2"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="i-attach" viewBox="0 0 24 24"><path d="m7 13 7-7a4 4 0 0 1 6 6l-9 9a6 6 0 0 1-8-8l9-9m-3 12 6-6"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 10v2a6 6 0 0 0 12 0v-2m-6 8v3m-4 0h8"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="12" r="2.5"/><circle cx="10" cy="17" r="2.5"/></symbol>
+<symbol id="i-orbit" viewBox="0 0 24 24"><path d="M20 7a9 9 0 1 0 1 8M12 5l5 7-5 7-5-7z"/><circle cx="20" cy="7" r="1.5"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2zm7 1v4m-2-2h4"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="m13 4 7 7L9 22H2v-7L13 4zm-3 3 7 7m-15 1 7 7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.4 8.4 0 0 1 8.5 4 9 9 0 1 0 20 15.5Z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6h16m-14 0 1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+</svg>
+<a class="skip-link" href="#chat-scroll">Перейти до чату</a>
+<div id="app" class="aura-shell">
+<button id="drawer-scrim" class="drawer-scrim" hidden aria-label="Закрити меню"></button>
+<aside id="sidebar" class="sidebar" aria-label="Навігація AURA">
+  <div class="sidebar-top">
+    <div class="aura-wordmark"><img src="./brand.svg" width="40" height="40" alt=""><span>AURA<span class="brand-sub">INTELLIGENCE / ORVIA</span></span></div>
+    <span class="version-chip">1.0</span>
+  </div>
+  <button class="new-chat" id="new-chat"><svg class="icon"><use href="#i-plus"/></svg><span>Новий чат</span><span class="shortcut">+</span></button>
+  <div class="history-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="history-search" type="search" placeholder="Знайти чат" aria-label="Пошук в історії" autocomplete="off"></div>
+  <div class="side-label">Простори</div>
+  <nav class="mode-nav" aria-label="Режими роботи">
+    <button data-mode="chat" aria-current="page"><svg class="icon"><use href="#i-chat"/></svg><span>Чат</span></button>
+    <button data-mode="research"><svg class="icon teal"><use href="#i-globe"/></svg><span>Дослідження</span><span class="nav-tag">WEB</span></button>
+    <button data-mode="notebook"><svg class="icon"><use href="#i-book"/></svg><span>Notebook</span></button>
+    <button data-mode="agents"><svg class="icon violet"><use href="#i-agents"/></svg><span>Агенти</span></button>
+    <button data-mode="studio"><svg class="icon"><use href="#i-studio"/></svg><span>Studio</span></button>
+  </nav>
+  <div class="history-heading"><div class="side-label">Історія чатів</div><span class="history-indicator" aria-hidden="true"></span></div>
+  <nav id="history-list" class="history-list" aria-label="Попередні чати"></nav>
+  <div class="sidebar-bottom">
+    <div class="demo-box"><span class="demo-dot"></span><div><strong>Деморежим AURA</strong><small>Локальні відповіді · без акаунта</small></div></div>
+    <button id="settings-btn" class="side-settings"><svg class="icon"><use href="#i-settings"/></svg><span>Налаштування</span><svg class="icon arrow-end"><use href="#i-chevron"/></svg></button>
+    <div class="sidebar-credit"><span>ORVIA</span><span>Clear III</span></div>
+  </div>
+</aside>
+<section class="workspace">
+  <header class="workspace-header">
+    <div class="workspace-left">
+      <button class="icon-btn mobile-menu" id="menu-btn" aria-label="Відкрити меню" aria-controls="sidebar" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+      <div class="header-title"><span class="workspace-label">AURA Intelligence</span><span id="mode-label">Чат</span><span id="conversation-title" class="conversation-title">Новий чат</span></div>
+    </div>
+    <div class="header-tools">
+      <button class="icon-btn subtle desktop-only" id="rename-chat" aria-label="Перейменувати чат" title="Перейменувати чат"><svg class="icon"><use href="#i-pen"/></svg></button>
+      <div class="model-wrap">
+        <button id="model-btn" class="model-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="model-menu"><span class="model-orbit"><svg class="icon"><use href="#i-orbit"/></svg></span><span id="model-label">M9 Flash</span><svg class="icon tiny-chevron"><use href="#i-chevron"/></svg></button>
+        <div class="model-menu" id="model-menu" hidden role="menu">
+          <div class="menu-title">МОДЕЛЬ AURA M9</div>
+          <button data-model="Flash" role="menuitemradio" aria-checked="true"><span class="model-token flash">F</span><span><strong>M9 Flash</strong><small>Швидкі повсякденні відповіді</small></span><span class="model-check">✓</span></button>
+          <button data-model="Pro" role="menuitemradio" aria-checked="false"><span class="model-token pro">P</span><span><strong>M9 Pro</strong><small>Докладні пояснення й аналіз</small></span><span class="model-check">✓</span></button>
+          <button data-model="Ultra" role="menuitemradio" aria-checked="false"><span class="model-token ultra">U</span><span><strong>M9 Ultra</strong><small>Багатоетапні складні завдання</small></span><span class="model-check">✓</span></button>
+          <button data-model="Code" role="menuitemradio" aria-checked="false"><span class="model-token code">&lt;/&gt;</span><span><strong>M9 Code</strong><small>Код і структуровані дані</small></span><span class="model-check">✓</span></button>
+          <p>Назви й поведінка моделей демонстраційні.</p>
+        </div>
+      </div>
+      <button id="export-chat" class="icon-btn subtle" aria-label="Експортувати чат" title="Експортувати чат"><svg class="icon"><use href="#i-download"/></svg></button>
+    </div>
+  </header>
+  <nav class="mobile-modes" aria-label="Режими роботи">
+    <button data-mode="chat" aria-current="page"><svg class="icon"><use href="#i-chat"/></svg>Чат</button>
+    <button data-mode="research"><svg class="icon"><use href="#i-globe"/></svg>Дослідження</button>
+    <button data-mode="notebook"><svg class="icon"><use href="#i-book"/></svg>Notebook</button>
+    <button data-mode="agents"><svg class="icon"><use href="#i-agents"/></svg>Агенти</button>
+    <button data-mode="studio"><svg class="icon"><use href="#i-studio"/></svg>Studio</button>
+  </nav>
+  <main id="chat-scroll" class="chat-scroll" tabindex="-1" aria-label="Розмова">
+    <section id="mode-panel" class="mode-panel" hidden></section>
+    <section id="welcome" class="welcome">
+      <div class="orbital-stage" aria-hidden="true">
+        <div class="orbit-band ring-one"></div><div class="orbit-band ring-two"></div><div class="orbit-band ring-three"></div>
+        <span class="orbit-node node-one"></span><span class="orbit-node node-two"></span><span class="orbit-node node-three"></span>
+        <div class="welcome-orb aura-orb"><img src="./brand.svg" alt="" width="80" height="80"></div>
+      </div>
+      <div class="welcome-kicker"><span class="pulse-dot"></span> AURA INTELLIGENCE <span>·</span> M9</div>
+      <h1>Думай ширше<span>.</span><br><em>Створюй більше.</em></h1>
+      <p class="welcome-description">Твій простір для запитань, ідей, досліджень і творчості. Почни з будь-якої думки.</p>
+      <div class="suggestion-header"><span>З ЧОГО ПОЧНЕМО?</span><span>4 ідеї для старту</span></div>
+      <div id="suggestions" class="suggestions">
+        <button class="suggestion" data-prompt="Поясни простими словами, як працюють нейронні мережі."><span class="suggest-icon mint"><svg class="icon"><use href="#i-globe"/></svg></span><span><strong>Дізнатися більше</strong><small>Як працюють нейронні мережі?</small></span><svg class="icon suggestion-arrow"><use href="#i-arrow"/></svg></button>
+        <button class="suggestion" data-prompt="Допоможи скласти структурований план дослідження міської мобільності."><span class="suggest-icon blue"><svg class="icon"><use href="#i-book"/></svg></span><span><strong>Навчатися</strong><small>План дослідження міста</small></span><svg class="icon suggestion-arrow"><use href="#i-arrow"/></svg></button>
+        <button class="suggestion" data-prompt="Створи короткий креативний концепт українського цифрового сервісу."><span class="suggest-icon violet"><svg class="icon"><use href="#i-sparkle"/></svg></span><span><strong>Створити ідею</strong><small>Новий цифровий сервіс</small></span><svg class="icon suggestion-arrow"><use href="#i-arrow"/></svg></button>
+        <button class="suggestion" data-prompt="Напиши приклад функції JavaScript для сортування списку за рейтингом і поясни її."><span class="suggest-icon ink"><svg class="icon"><use href="#i-code"/></svg></span><span><strong>Написати код</strong><small>JavaScript із поясненням</small></span><svg class="icon suggestion-arrow"><use href="#i-arrow"/></svg></button>
+      </div>
+    </section>
+    <section id="messages" class="messages" aria-label="Повідомлення" aria-live="off"></section>
+  </main>
+  <div class="composer-dock">
+    <form id="composer-form" class="composer" aria-label="Новий запит">
+      <div id="attachment-list" class="attachment-list" aria-live="polite"></div>
+      <textarea id="prompt" rows="1" placeholder="Запитай AURA про що завгодно…" aria-label="Запит до AURA"></textarea>
+      <div class="composer-tools">
+        <div class="composer-left">
+          <button type="button" id="attach-btn" class="tool-btn" aria-label="Додати файл" title="Додати файл"><svg class="icon"><use href="#i-attach"/></svg></button>
+          <input id="file-input" type="file" hidden multiple accept=".txt,.md,.csv,.json,.html,.log,.tsv,.xml,.yaml,.yml,text/*">
+          <button type="button" id="web-toggle" class="web-btn" aria-pressed="false" title="Пошук у Вікіпедії — лише за згодою"><svg class="icon"><use href="#i-globe"/></svg><span>Веб</span><i class="web-indicator"></i></button>
+          <span class="composer-hint">Запити залишаються локальними без Веб</span>
+        </div>
+        <div class="composer-right">
+          <button type="button" id="voice-btn" class="tool-btn" aria-label="Голосове введення" title="Голосове введення"><svg class="icon"><use href="#i-mic"/></svg></button>
+          <button type="button" id="stop-btn" class="send-btn stop-btn" hidden aria-label="Зупинити відповідь"><svg class="icon"><use href="#i-stop"/></svg></button>
+          <button type="submit" id="send-btn" class="send-btn" aria-label="Надіслати запит"><svg class="icon"><use href="#i-send"/></svg></button>
+        </div>
+      </div>
+    </form>
+    <div class="composer-footer"><span>Деморежим: локальний генератор, не підключена повноцінна ШІ-модель.</span><span>AURA 1.0 · ORVIA</span></div>
+  </div>
+</section>
+</div>
+<dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+  <div class="settings-head"><div><div class="side-label">AURA · Налаштування</div><h2 id="settings-title">Твій простір</h2></div><button id="close-settings" class="icon-btn" aria-label="Закрити налаштування"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <div class="settings-group">
+    <div class="setting-row"><div class="setting-icon"><svg class="icon"><use href="#i-moon"/></svg></div><div><strong>Тема інтерфейсу</strong><small>Світла або темна</small></div><button id="theme-toggle" class="setting-control" type="button" aria-label="Змінити тему">Світла</button></div>
+    <div class="setting-row"><div class="setting-icon"><svg class="icon"><use href="#i-sparkle"/></svg></div><div><strong>Анімація</strong><small>Орбіта AURA й плавна поява відповідей</small></div><button id="motion-toggle" class="setting-control" type="button" aria-pressed="true">Увімкнено</button></div>
+    <div class="setting-row"><div class="setting-icon"><svg class="icon"><use href="#i-info"/></svg></div><div><strong>Дані й приватність</strong><small>Історія зберігається у цьому браузері. Веб-пошук надсилає запит у Вікіпедію, якщо ввімкнено. Голосове введення може працювати через сервіс розпізнавання браузера.</small></div></div>
+  </div>
+  <button id="clear-history" class="danger-btn"><svg class="icon"><use href="#i-trash"/></svg>Очистити історію чатів</button>
+  <div class="settings-footer">AURA Intelligence 1.0 · ORVIA Clear III</div>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript>Для роботи AURA увімкніть JavaScript.</noscript>
+<script src="./knowledge.js?v=1.0" defer></script>
+<script src="./tools.js?v=1.0" defer></script>
+<script src="./engine.js?v=1.0" defer></script>
+<script src="./app.js?v=1.0" defer></script>
+</body>
+</html>
